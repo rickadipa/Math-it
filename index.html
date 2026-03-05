@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Math-It - Fun Math Game for Kids!</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Screen 1: Intro Animation -->
+    <div id="screen-intro" class="screen active">
+        <div class="animation-container">
+            <!-- Floating background elements -->
+            <div class="floating-bg">
+                <div class="float-item" style="--delay: 0s; --x: 10%; --y: 20%;">7</div>
+                <div class="float-item" style="--delay: 0.5s; --x: 80%; --y: 15%;">➕</div>
+                <div class="float-item" style="--delay: 1s; --x: 15%; --y: 70%;">3</div>
+                <div class="float-item" style="--delay: 1.5s; --x: 85%; --y: 60%;">➖</div>
+                <div class="float-item" style="--delay: 0.3s; --x: 50%; --y: 85%;">9</div>
+                <div class="float-item" style="--delay: 0.8s; --x: 25%; --y: 40%;">✖️</div>
+                <div class="float-item" style="--delay: 1.2s; --x: 70%; --y: 80%;">4</div>
+                <div class="float-item" style="--delay: 0.7s; --x: 90%; --y: 35%;">➗</div>
+                <div class="float-item" style="--delay: 1.8s; --x: 5%; --y: 50%;">6</div>
+                <div class="float-item" style="--delay: 0.2s; --x: 60%; --y: 5%;">2</div>
+            </div>
+            
+            <!-- Sparkles -->
+            <div class="sparkles">
+                <div class="sparkle" style="--delay: 0s; --x: 20%; --y: 30%;"></div>
+                <div class="sparkle" style="--delay: 0.3s; --x: 70%; --y: 20%;"></div>
+                <div class="sparkle" style="--delay: 0.6s; --x: 40%; --y: 70%;"></div>
+                <div class="sparkle" style="--delay: 0.9s; --x: 80%; --y: 50%;"></div>
+                <div class="sparkle" style="--delay: 1.2s; --x: 10%; --y: 80%;"></div>
+                <div class="sparkle" style="--delay: 0.4s; --x: 90%; --y: 70%;"></div>
+            </div>
+            
+            <!-- Main animation stage -->
+            <div class="animation-stage">
+                <!-- Equation 1 -->
+                <div class="equation eq-1">
+                    <span class="num">7</span>
+                    <span class="op">+</span>
+                    <span class="num">2</span>
+                    <span class="op">=</span>
+                    <span class="num result">9</span>
+                </div>
+                
+                <!-- Equation 2 -->
+                <div class="equation eq-2">
+                    <span class="num">15</span>
+                    <span class="op">−</span>
+                    <span class="num">5</span>
+                    <span class="op">=</span>
+                    <span class="num result">10</span>
+                </div>
+                
+                <!-- Equation 3 -->
+                <div class="equation eq-3">
+                    <span class="num">4</span>
+                    <span class="op">×</span>
+                    <span class="num">3</span>
+                    <span class="op">=</span>
+                    <span class="num result">12</span>
+                </div>
+            </div>
+            
+            <!-- Title reveal -->
+            <div class="title-reveal">
+                <span class="title-letter" style="--i: 0">M</span>
+                <span class="title-letter" style="--i: 1">A</span>
+                <span class="title-letter" style="--i: 2">T</span>
+                <span class="title-letter" style="--i: 3">H</span>
+                <span class="title-letter dash" style="--i: 4">-</span>
+                <span class="title-letter" style="--i: 5">I</span>
+                <span class="title-letter" style="--i: 6">T</span>
+                <span class="title-exclaim" style="--i: 7">!</span>
+            </div>
+            
+            <!-- Celebrating shapes -->
+            <div class="celebration-shapes">
+                <div class="celeb-shape circle"></div>
+                <div class="celeb-shape triangle"></div>
+                <div class="celeb-shape square"></div>
+                <div class="celeb-shape star">★</div>
+                <div class="celeb-shape heart">💖</div>
+            </div>
+        </div>
+        <button id="skip-btn" class="btn btn-secondary">Skip</button>
+    </div>
+
+    <!-- Screen 2: Name Entry -->
+    <div id="screen-name" class="screen">
+        <div class="screen-content">
+            <div class="mascot">🧮</div>
+            <h1 class="title">Math-It!</h1>
+            <p class="subtitle">Welcome, Math Explorer!</p>
+            <div class="input-group">
+                <label for="player-name">What's your name?</label>
+                <input type="text" id="player-name" placeholder="Enter your name..." maxlength="20" autocomplete="off">
+            </div>
+            <button id="name-next-btn" class="btn btn-primary" disabled>Next →</button>
+        </div>
+    </div>
+
+    <!-- Screen 3: Game Settings -->
+    <div id="screen-settings" class="screen">
+        <div class="screen-content">
+            <h2 class="title-small">Game Settings</h2>
+            
+            <!-- Grade Selection -->
+            <div class="settings-group">
+                <h3>Select Your Grade</h3>
+                <div class="card-grid" id="grade-cards">
+                    <div class="card" data-value="2">Grade 2</div>
+                    <div class="card" data-value="3">Grade 3</div>
+                    <div class="card" data-value="4">Grade 4</div>
+                    <div class="card" data-value="5">Grade 5</div>
+                    <div class="card" data-value="6">Grade 6</div>
+                    <div class="card" data-value="7">Grade 7</div>
+                </div>
+            </div>
+
+            <!-- Question Count -->
+            <div class="settings-group">
+                <h3>Number of Questions</h3>
+                <div class="card-grid" id="questions-cards">
+                    <div class="card" data-value="5">5</div>
+                    <div class="card" data-value="10">10</div>
+                    <div class="card" data-value="20">20</div>
+                </div>
+            </div>
+
+            <!-- Time per Question -->
+            <div class="settings-group">
+                <h3>Time per Question</h3>
+                <div class="card-grid" id="time-cards">
+                    <div class="card" data-value="15">15 sec</div>
+                    <div class="card" data-value="20">20 sec</div>
+                </div>
+            </div>
+
+            <!-- Math Subject -->
+            <div class="settings-group">
+                <h3>Math Subject</h3>
+                <div class="card-grid" id="subject-cards">
+                    <div class="card" data-value="plus">➕ Plus</div>
+                    <div class="card" data-value="minus">➖ Minus</div>
+                    <div class="card" data-value="times">✖️ Times</div>
+                    <div class="card" data-value="divide">➗ Divide</div>
+                    <div class="card" data-value="fractions">🥧 Fractions</div>
+                    <div class="card" data-value="geometry">📐 Geometry</div>
+                </div>
+            </div>
+
+            <button id="start-game-btn" class="btn btn-primary btn-large">Start Game! 🎮</button>
+        </div>
+    </div>
+
+    <!-- Screen 4: Game Play -->
+    <div id="screen-game" class="screen">
+        <div class="game-header">
+            <div class="progress-info">
+                <span id="question-counter">Question 1 of 10</span>
+            </div>
+            <div class="timer-container">
+                <div class="timer-bar">
+                    <div class="timer-fill" id="timer-fill"></div>
+                </div>
+                <span id="timer-text">15</span>
+            </div>
+            <button id="game-settings-btn" class="game-settings-btn" title="Settings">
+                ⚙️
+            </button>
+        </div>
+
+        <div class="question-container">
+            <div id="question-display" class="question">
+                <!-- Question will be inserted here -->
+            </div>
+        </div>
+
+        <div class="answers-grid" id="answers-grid">
+            <button class="answer-btn" data-index="0"></button>
+            <button class="answer-btn" data-index="1"></button>
+            <button class="answer-btn" data-index="2"></button>
+            <button class="answer-btn" data-index="3"></button>
+        </div>
+    </div>
+
+    <!-- Screen 5: Results -->
+    <div id="screen-results" class="screen">
+        <!-- Confetti container -->
+        <div class="confetti-container" id="confetti-container"></div>
+        
+        <!-- Floating stars for encouragement -->
+        <div class="floating-stars" id="floating-stars"></div>
+        
+        <div class="screen-content">
+            <div class="results-container" id="results-container">
+                <div class="results-header">
+                    <div class="trophy" id="results-trophy">🏆</div>
+                    <h2 id="results-message">Great Job!</h2>
+                </div>
+                <div class="results-info">
+                    <p class="result-name" id="result-name">Player Name</p>
+                    <p class="result-grade" id="result-grade">Grade 3</p>
+                    <div class="score-display">
+                        <span class="score-number" id="score-correct">8</span>
+                        <span class="score-divider">/</span>
+                        <span class="score-total" id="score-total">10</span>
+                    </div>
+                    <p class="score-label">Correct Answers</p>
+                    <div class="time-display">
+                        <span class="time-icon">⏱️</span>
+                        <span id="total-time">2:35</span>
+                    </div>
+                    <p class="time-label">Total Time</p>
+                </div>
+            </div>
+            
+            <div class="results-actions">
+                <button id="review-btn" class="btn btn-secondary">
+                    📋 Review Questions
+                </button>
+                <button id="snapshot-btn" class="btn btn-secondary">
+                    📷 Save Snapshot
+                </button>
+                <button id="play-again-btn" class="btn btn-primary">
+                    Play Again 🔄
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Review Modal -->
+    <div id="review-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Question Review</h2>
+                <button id="close-review-btn" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="review-list" class="review-list">
+                    <!-- Question items will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Detail Modal -->
+    <div id="question-detail-modal" class="modal">
+        <div class="modal-content modal-detail">
+            <div class="modal-header">
+                <h2 id="detail-question-number">Question 1</h2>
+                <button id="close-detail-btn" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="detail-question-text" class="detail-question-text"></div>
+                <div id="detail-question-visual" class="detail-question-visual"></div>
+                <div id="detail-answers" class="detail-answers">
+                    <!-- Answer options will be inserted here -->
+                </div>
+                <div id="detail-explanation" class="detail-explanation">
+                    <!-- Explanation will be inserted here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="detail-prev-btn" class="btn btn-secondary">← Previous</button>
+                <button id="detail-next-btn" class="btn btn-primary">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Settings Modal -->
+    <div id="game-settings-modal" class="modal">
+        <div class="modal-content modal-settings">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button id="close-game-settings-btn" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-item">
+                    <div class="settings-label">
+                        <span class="settings-icon">🔊</span>
+                        <span>Sound Effects</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="sound-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-label">
+                        <span class="settings-icon">📳</span>
+                        <span>Vibration</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="vibration-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="resume-game-btn" class="btn btn-primary">Resume Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/sounds.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
